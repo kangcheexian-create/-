@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>课程列表 — 知学堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <nav class="nav container">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">📚</span>
+        <span>知学堂</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html#intro">平台介绍</a></li>
+        <li><a href="courses.html" class="nav-active">课程列表</a></li>
+        <li><a href="index.html#enroll">立即报名</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="courses-page">
+    <div class="container">
+      <div class="courses-page-header">
+        <h1>全部课程</h1>
+        <p>首节免费试听，满意后再解锁后续内容</p>
+      </div>
+
+      <div class="courses-toolbar">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="搜索课程名称或关键词…"
+            autocomplete="off"
+          />
+        </div>
+        <div class="category-tabs" id="categoryTabs" role="tablist">
+          <!-- 分类标签由 JS 渲染 -->
+        </div>
+      </div>
+
+      <p class="courses-result" id="resultCount"></p>
+
+      <div class="course-grid" id="courseList">
+        <!-- 课程卡片由 JS 渲染 -->
+      </div>
+
+      <div class="courses-empty" id="emptyState" hidden>
+        <p>没有找到匹配的课程</p>
+        <button type="button" class="btn btn-secondary" id="resetFilters">清除筛选</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© 2026 知学堂 · 让学习更简单</p>
+      <div class="footer-links">
+        <a href="index.html">返回首页</a>
+        <a href="login.html">登录</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="auth.js"></script>
+  <script src="courses.js"></script>
+  <script src="courses-page.js"></script>
+</body>
+</html>

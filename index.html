@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>知学堂 — 在线学习平台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <nav class="nav container">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">📚</span>
+        <span>知学堂</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#intro">平台介绍</a></li>
+        <li><a href="courses.html">课程列表</a></li>
+        <li><a href="#enroll">立即报名</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <p class="hero-badge">2026 春季班 · 火热招生中</p>
+          <h1>开启你的<br /><span class="gradient-text">高效学习之旅</span></h1>
+          <p class="hero-desc">
+            知学堂汇聚优质课程与实战项目，帮助你在编程、设计与数据领域系统成长。
+            随时随地学习，专业导师答疑，结业颁发证书。
+          </p>
+          <div class="hero-actions">
+            <a href="#enroll" class="btn btn-primary">免费报名试听</a>
+            <a href="courses.html" class="btn btn-secondary">浏览课程</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat">
+              <strong>12,000+</strong>
+              <span>在学学员</span>
+            </div>
+            <div class="stat">
+              <strong>48</strong>
+              <span>精品课程</span>
+            </div>
+            <div class="stat">
+              <strong>98%</strong>
+              <span>好评率</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="card-stack">
+            <div class="floating-card card-1">
+              <span class="card-tag">热门</span>
+              <h3>Python 数据分析</h3>
+              <p>从零到实战</p>
+            </div>
+            <div class="floating-card card-2">
+              <span class="card-tag">新课</span>
+              <h3>React 全栈开发</h3>
+              <p>项目驱动学习</p>
+            </div>
+            <div class="floating-card card-3">
+              <span class="card-tag">推荐</span>
+              <h3>UI/UX 设计基础</h3>
+              <p>打造作品集</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="intro" class="intro section">
+      <div class="container">
+        <div class="section-header">
+          <h2>为什么选择知学堂？</h2>
+          <p>我们致力于让每个人都能获得高质量、可负担的在线教育体验。</p>
+        </div>
+        <div class="features">
+          <article class="feature">
+            <div class="feature-icon">🎯</div>
+            <h3>系统化课程体系</h3>
+            <p>从入门到进阶，每门课程都有清晰的学习路径与阶段目标，告别碎片化学习。</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">👨‍🏫</div>
+            <h3>一线导师授课</h3>
+            <p>行业资深工程师与设计专家亲授，结合真实项目案例，学以致用。</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">💬</div>
+            <h3>社群与答疑支持</h3>
+            <p>专属学习社群，助教 7×12 小时在线答疑，学习路上不再孤单。</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">🏆</div>
+            <h3>结业认证</h3>
+            <p>完成课程与考核后可获得平台认证证书，助力简历与职业发展。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="courses" class="courses section">
+      <div class="container">
+        <div class="section-header">
+          <h2>热门课程</h2>
+          <p>精选优质课程，覆盖数学、科学、语文、编程等领域。</p>
+        </div>
+        <div class="course-grid" id="courseGrid">
+          <!-- 课程卡片由 JS 渲染 -->
+        </div>
+      </div>
+    </section>
+
+    <section id="enroll" class="enroll section">
+      <div class="container enroll-inner">
+        <div class="enroll-content">
+          <h2>准备好开始学习了吗？</h2>
+          <p>填写报名信息，即可免费试听任意一门入门课程，名额有限，先到先得。</p>
+          <form class="enroll-form" id="enrollForm">
+            <div class="form-row">
+              <label for="name">姓名</label>
+              <input type="text" id="name" name="name" placeholder="请输入您的姓名" required />
+            </div>
+            <div class="form-row">
+              <label for="email">邮箱</label>
+              <input type="email" id="email" name="email" placeholder="example@email.com" required />
+            </div>
+            <div class="form-row">
+              <label for="course">意向课程</label>
+              <select id="course" name="course" required>
+                <option value="">请选择课程</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">立即报名</button>
+          </form>
+          <p class="form-note">提交即表示您同意我们的服务条款与隐私政策。</p>
+        </div>
+        <div class="enroll-visual" aria-hidden="true">
+          <div class="enroll-card">
+            <div class="enroll-card-header">🎓 学员福利</div>
+            <ul>
+              <li>首门课程 7 天免费试听</li>
+              <li>学习资料永久访问</li>
+              <li>结业项目一对一点评</li>
+              <li>校友内推机会</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© 2026 知学堂 · 让学习更简单</p>
+      <div class="footer-links">
+        <a href="#">关于我们</a>
+        <a href="#">帮助中心</a>
+        <a href="#">联系我们</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="auth.js"></script>
+  <script src="courses.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

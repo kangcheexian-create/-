@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>注册 — 知学堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <nav class="nav container">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">📚</span>
+        <span>知学堂</span>
+      </a>
+    </nav>
+  </header>
+
+  <main class="auth-page">
+    <div class="auth-card">
+      <h1>创建账号</h1>
+      <p class="auth-subtitle">注册知学堂，开启你的学习之旅</p>
+
+      <form class="auth-form" id="registerForm">
+        <div class="form-row">
+          <label for="email">邮箱</label>
+          <input type="email" id="email" name="email" placeholder="example@email.com" required autocomplete="email" />
+        </div>
+        <div class="form-row">
+          <label for="password">密码</label>
+          <input type="password" id="password" name="password" placeholder="至少 6 位" required autocomplete="new-password" minlength="6" />
+        </div>
+        <div class="form-row">
+          <label for="confirmPassword">确认密码</label>
+          <input type="password" id="confirmPassword" name="confirmPassword" placeholder="再次输入密码" required autocomplete="new-password" minlength="6" />
+        </div>
+        <p class="form-error" id="formError" hidden></p>
+        <button type="submit" class="btn btn-primary btn-full">注册</button>
+      </form>
+
+      <p class="auth-switch">
+        已有账号？<a href="login.html">去登录</a>
+      </p>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="auth.js"></script>
+  <script>
+    if (isLoggedIn()) {
+      window.location.href = "index.html";
+    }
+
+    const registerForm = document.getElementById("registerForm");
+    const formError = document.getElementById("formError");
+
+    registerForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      formError.hidden = true;
+
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+      const confirmPassword = document.getElementById("confirmPassword").value;
+
+      if (password !== confirmPassword) {
+        formError.textContent = "两次输入的密码不一致";
+        formError.hidden = false;
+        return;
+      }
+
+      const result = register(email, password);
+
+      if (!result.ok) {
+        formError.textContent = result.message;
+        formError.hidden = false;
+        return;
+      }
+
+      showToast("注册成功，即将跳转到登录页");
+      setTimeout(() => {
+        window.location.href = "login.html";
+      }, 800);
+    });
+  </script>
+</body>
+</html>
